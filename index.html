@@ -1,0 +1,1996 @@
+<!doctype html>
+<html lang="en" dir="ltr" id="html-root">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SAMAN — Find any car part in the GCC</title>
+    <meta
+      name="description"
+      content="Tell us what part you need. We source it from trusted shops across the UAE & GCC. Delivered to your door."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Tajawal:wght@300;400;500;700&family=Reem+Kufi:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.5.0/tabler-icons.min.css"
+    />
+
+    <style>
+      :root {
+        --bg: #0c0d0e;
+        --bg-2: #131416;
+        --bg-3: #1a1c1f;
+        --line: #26282c;
+        --line-2: #34373c;
+        --ink: #f4f1ea;
+        --ink-2: #a8a59c;
+        --ink-3: #6b6963;
+        --accent: #e8c662;
+        --accent-2: #c89a3a;
+        --display: 'Fraunces', serif;
+        --sans: 'Inter Tight', system-ui, sans-serif;
+        --mono: 'JetBrains Mono', monospace;
+        --r-md: 8px;
+        --r-lg: 14px;
+        --r-xl: 22px;
+      }
+
+      /* Arabic font swap */
+      [dir='rtl'] {
+        --display: 'Reem Kufi', serif;
+        --sans: 'Tajawal', system-ui, sans-serif;
+      }
+      [dir='rtl'] .mono-label,
+      [dir='rtl'] .meta-label,
+      [dir='rtl'] .field-label,
+      [dir='rtl'] .step-num,
+      [dir='rtl'] .summary-label,
+      [dir='rtl'] .step-marker,
+      [dir='rtl'] .trust-eyebrow,
+      [dir='rtl'] .stat-label,
+      [dir='rtl'] .footer-col h4,
+      [dir='rtl'] .footer-bottom,
+      [dir='rtl'] .ticker-track,
+      [dir='rtl'] .photo-upload-hint,
+      [dir='rtl'] .free-note,
+      [dir='rtl'] .eyebrow,
+      [dir='rtl'] .lang-switch {
+        font-family: 'Tajawal', monospace;
+        letter-spacing: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--sans);
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        font-weight: 400;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.035;
+        z-index: 1;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      .container {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 28px;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Hide elements based on language */
+      [dir='ltr'] .ar {
+        display: none !important;
+      }
+      [dir='rtl'] .en {
+        display: none !important;
+      }
+
+      /* ---------- NAV ---------- */
+      nav {
+        padding: 24px 0;
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        backdrop-filter: blur(16px);
+        background: rgba(12, 13, 14, 0.78);
+        z-index: 50;
+      }
+      .nav-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo {
+        font-family: var(--display);
+        font-size: 28px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      [dir='rtl'] .logo {
+        font-size: 30px;
+        letter-spacing: 0;
+      }
+      .logo-mark {
+        height: 36px;
+        padding: 0 14px;
+        background: var(--accent);
+        border-radius: 99px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--bg);
+        font-family: 'Reem Kufi', serif;
+        font-weight: 600;
+        font-size: 20px;
+        letter-spacing: 0;
+        line-height: 1;
+      }
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        align-items: center;
+        font-size: 14px;
+        color: var(--ink-2);
+      }
+      .nav-links a {
+        color: inherit;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--ink);
+      }
+      .lang-switch {
+        border: 1px solid var(--line-2);
+        padding: 7px 14px;
+        border-radius: 99px;
+        font-size: 12px;
+        font-family: var(--mono);
+        cursor: pointer;
+        background: transparent;
+        color: var(--ink);
+        letter-spacing: 0.05em;
+        transition: all 0.2s;
+      }
+      .lang-switch:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      /* ---------- HERO ---------- */
+      .hero {
+        padding: 96px 0 72px;
+        position: relative;
+        border-bottom: 1px solid var(--line);
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 80px;
+        align-items: end;
+      }
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        color: var(--accent);
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 32px;
+      }
+      [dir='rtl'] .eyebrow {
+        text-transform: none;
+        font-size: 13px;
+      }
+      .eyebrow::before {
+        content: '';
+        width: 32px;
+        height: 1px;
+        background: var(--accent);
+      }
+      h1 {
+        font-family: var(--display);
+        font-size: clamp(54px, 8vw, 104px);
+        font-weight: 300;
+        line-height: 0.95;
+        letter-spacing: -0.035em;
+        margin-bottom: 32px;
+      }
+      [dir='rtl'] h1 {
+        font-weight: 500;
+        letter-spacing: 0;
+        line-height: 1.1;
+      }
+      h1 em {
+        font-style: italic;
+        font-weight: 400;
+        color: var(--accent);
+      }
+      [dir='rtl'] h1 em {
+        font-style: normal;
+        font-weight: 600;
+      }
+      .hero-sub {
+        font-size: 18px;
+        color: var(--ink-2);
+        max-width: 520px;
+        line-height: 1.6;
+      }
+      [dir='rtl'] .hero-sub {
+        font-size: 18px;
+        line-height: 1.8;
+      }
+      .hero-meta {
+        border-left: 1px solid var(--line-2);
+        padding-left: 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      [dir='rtl'] .hero-meta {
+        border-left: none;
+        border-right: 1px solid var(--line-2);
+        padding-left: 0;
+        padding-right: 32px;
+      }
+      .meta-row {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .meta-label {
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        color: var(--ink-3);
+        text-transform: uppercase;
+      }
+      [dir='rtl'] .meta-label {
+        font-size: 12px;
+        text-transform: none;
+      }
+      .meta-value {
+        font-family: var(--display);
+        font-size: 22px;
+        font-weight: 400;
+      }
+      .meta-value span {
+        color: var(--accent);
+      }
+
+      /* ---------- TICKER ---------- */
+      .ticker {
+        padding: 18px 0;
+        border-bottom: 1px solid var(--line);
+        overflow: hidden;
+        background: var(--bg-2);
+      }
+      .ticker-track {
+        display: flex;
+        gap: 48px;
+        animation: scroll 50s linear infinite;
+        white-space: nowrap;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--ink-2);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      [dir='rtl'] .ticker-track {
+        animation: scroll-rtl 50s linear infinite;
+        text-transform: none;
+        font-size: 14px;
+      }
+      .ticker-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .ticker-item::before {
+        content: '';
+        width: 5px;
+        height: 5px;
+        background: var(--accent);
+        border-radius: 50%;
+      }
+      @keyframes scroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+      @keyframes scroll-rtl {
+        0% {
+          transform: translateX(-50%);
+        }
+        100% {
+          transform: translateX(0);
+        }
+      }
+
+      /* ---------- FORM ---------- */
+      .form-section {
+        padding: 96px 0 120px;
+        position: relative;
+      }
+      .form-section::before {
+        content: '01 — 04';
+        position: absolute;
+        top: 96px;
+        right: 28px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--ink-3);
+        letter-spacing: 0.15em;
+      }
+      [dir='rtl'] .form-section::before {
+        right: auto;
+        left: 28px;
+        content: '٠١ — ٠٤';
+      }
+
+      .step-header {
+        margin-bottom: 40px;
+        display: flex;
+        align-items: baseline;
+        gap: 24px;
+      }
+      .step-num {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--accent);
+        letter-spacing: 0.12em;
+      }
+      [dir='rtl'] .step-num {
+        font-size: 14px;
+        letter-spacing: 0;
+      }
+      .step-title {
+        font-family: var(--display);
+        font-size: 42px;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+      }
+      [dir='rtl'] .step-title {
+        font-weight: 500;
+        letter-spacing: 0;
+        line-height: 1.2;
+      }
+      .step-sub {
+        font-size: 15px;
+        color: var(--ink-2);
+        margin-top: 8px;
+      }
+      [dir='rtl'] .step-sub {
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      /* Step 1: Car logos */
+      .car-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 14px;
+        margin-bottom: 80px;
+      }
+      .car-card {
+        aspect-ratio: 1;
+        background: var(--bg-2);
+        border: 1px solid var(--line);
+        border-radius: var(--r-lg);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        cursor: pointer;
+        transition: all 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+      }
+      .car-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at center,
+          rgba(232, 198, 98, 0.08),
+          transparent 70%
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .car-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+      .car-card:hover::before {
+        opacity: 1;
+      }
+      .car-card.selected {
+        border-color: var(--accent);
+        background: var(--bg-3);
+      }
+      .car-card.selected::after {
+        content: '';
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 8px;
+        height: 8px;
+        background: var(--accent);
+        border-radius: 50%;
+      }
+      [dir='rtl'] .car-card.selected::after {
+        right: auto;
+        left: 10px;
+      }
+      .car-logo {
+        width: 54px;
+        height: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--ink);
+        font-family: var(--display);
+        font-weight: 500;
+        font-size: 13px;
+        letter-spacing: 0.05em;
+        text-align: center;
+      }
+      .car-name {
+        font-size: 11px;
+        font-family: var(--mono);
+        letter-spacing: 0.08em;
+        color: var(--ink-2);
+        text-transform: uppercase;
+      }
+      [dir='rtl'] .car-name {
+        font-family: 'Tajawal', sans-serif;
+        font-size: 13px;
+        text-transform: none;
+        letter-spacing: 0;
+      }
+      .car-card:hover .car-name,
+      .car-card.selected .car-name {
+        color: var(--ink);
+      }
+
+      /* Step 2 / 4: Inputs */
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-bottom: 80px;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .field-label {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        color: var(--ink-3);
+        text-transform: uppercase;
+      }
+      [dir='rtl'] .field-label {
+        font-size: 13px;
+        text-transform: none;
+        letter-spacing: 0;
+      }
+      .input,
+      .select,
+      .textarea {
+        background: var(--bg-2);
+        border: 1px solid var(--line);
+        border-radius: var(--r-md);
+        padding: 18px 20px;
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        transition: border-color 0.2s;
+        width: 100%;
+      }
+      .input:focus,
+      .select:focus,
+      .textarea:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+      .select {
+        appearance: none;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%23a8a59c' d='M6 8L0 0h12z'/></svg>");
+        background-repeat: no-repeat;
+        background-position: right 20px center;
+        cursor: pointer;
+      }
+      [dir='rtl'] .select {
+        background-position: left 20px center;
+        padding-right: 20px;
+        padding-left: 44px;
+      }
+      .textarea {
+        resize: vertical;
+        min-height: 110px;
+        font-family: var(--sans);
+      }
+      .input::placeholder,
+      .textarea::placeholder {
+        color: var(--ink-3);
+      }
+
+      /* Chips */
+      .part-types {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+      .chip {
+        background: var(--bg-2);
+        border: 1px solid var(--line);
+        border-radius: var(--r-md);
+        padding: 14px 16px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 14px;
+        color: var(--ink-2);
+      }
+      [dir='rtl'] .chip {
+        font-size: 15px;
+      }
+      .chip:hover {
+        border-color: var(--line-2);
+        color: var(--ink);
+      }
+      .chip.selected {
+        border-color: var(--accent);
+        background: rgba(232, 198, 98, 0.08);
+        color: var(--accent);
+      }
+
+      .photo-upload {
+        border: 1px dashed var(--line-2);
+        border-radius: var(--r-md);
+        padding: 32px;
+        text-align: center;
+        cursor: pointer;
+        transition: border-color 0.2s;
+        color: var(--ink-3);
+      }
+      .photo-upload:hover {
+        border-color: var(--accent);
+        color: var(--ink-2);
+      }
+      .photo-upload i {
+        font-size: 28px;
+        display: block;
+        margin-bottom: 10px;
+        color: var(--ink-2);
+      }
+      .photo-upload-hint {
+        font-size: 12px;
+        font-family: var(--mono);
+        letter-spacing: 0.05em;
+        margin-top: 4px;
+      }
+
+      /* Submit block */
+      .submit-block {
+        margin-top: 80px;
+        background: var(--bg-2);
+        border: 1px solid var(--line);
+        border-radius: var(--r-xl);
+        padding: 40px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 32px;
+        align-items: center;
+      }
+      .submit-summary {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .summary-line {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px dashed var(--line);
+      }
+      .summary-line:last-child {
+        border: none;
+        padding: 0;
+      }
+      .summary-label {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        color: var(--ink-3);
+        text-transform: uppercase;
+        min-width: 120px;
+      }
+      [dir='rtl'] .summary-label {
+        font-size: 13px;
+        text-transform: none;
+        letter-spacing: 0;
+        min-width: 100px;
+      }
+      .summary-value {
+        font-family: var(--display);
+        font-size: 18px;
+        font-weight: 400;
+      }
+      [dir='rtl'] .summary-value {
+        font-weight: 500;
+      }
+
+      .cta-btn {
+        background: var(--accent);
+        color: var(--bg);
+        border: none;
+        padding: 24px 36px;
+        border-radius: var(--r-md);
+        font-family: var(--sans);
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        transition: all 0.2s;
+        white-space: nowrap;
+      }
+      [dir='rtl'] .cta-btn {
+        font-weight: 700;
+        font-size: 17px;
+      }
+      .cta-btn:hover {
+        background: var(--accent-2);
+        transform: translateY(-1px);
+      }
+      .cta-btn i {
+        font-size: 20px;
+      }
+      [dir='rtl'] .cta-btn i {
+        transform: scaleX(-1);
+      }
+
+      .free-note {
+        text-align: center;
+        margin-top: 28px;
+        font-size: 13px;
+        color: var(--ink-3);
+        font-family: var(--mono);
+        letter-spacing: 0.06em;
+      }
+      [dir='rtl'] .free-note {
+        font-size: 14px;
+        letter-spacing: 0;
+      }
+      .free-note span {
+        color: var(--accent);
+      }
+
+      /* ---------- FEE EXPLAINER ---------- */
+      .fee-explainer {
+        margin-top: 48px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+      }
+      .fee-row {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+      .fee-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(232, 198, 98, 0.1);
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+      }
+      .fee-text {
+        font-size: 14px;
+        color: var(--ink-2);
+        line-height: 1.65;
+      }
+      [dir='rtl'] .fee-text {
+        font-size: 15px;
+        line-height: 1.8;
+      }
+      .fee-text strong {
+        color: var(--ink);
+        font-weight: 500;
+        display: block;
+        margin-bottom: 4px;
+      }
+      [dir='rtl'] .fee-text strong {
+        font-weight: 700;
+      }
+
+      /* ---------- HOW ---------- */
+      .how {
+        padding: 120px 0;
+        border-top: 1px solid var(--line);
+        background: var(--bg-2);
+      }
+      .how-header {
+        margin-bottom: 72px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: end;
+      }
+      .how h2 {
+        font-family: var(--display);
+        font-size: clamp(40px, 5vw, 64px);
+        font-weight: 300;
+        letter-spacing: -0.025em;
+        line-height: 1.05;
+      }
+      [dir='rtl'] .how h2 {
+        font-weight: 500;
+        letter-spacing: 0;
+        line-height: 1.2;
+      }
+      .how h2 em {
+        font-style: italic;
+        color: var(--accent);
+        font-weight: 400;
+      }
+      [dir='rtl'] .how h2 em {
+        font-style: normal;
+        font-weight: 600;
+      }
+      .how-intro {
+        font-size: 16px;
+        color: var(--ink-2);
+        line-height: 1.7;
+      }
+      [dir='rtl'] .how-intro {
+        font-size: 17px;
+        line-height: 1.8;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+      }
+      .step {
+        border-top: 1px solid var(--line-2);
+        padding-top: 32px;
+        position: relative;
+      }
+      .step-marker {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        color: var(--accent);
+        margin-bottom: 20px;
+      }
+      [dir='rtl'] .step-marker {
+        font-size: 13px;
+        letter-spacing: 0;
+      }
+      .step h3 {
+        font-family: var(--display);
+        font-size: 26px;
+        font-weight: 400;
+        letter-spacing: -0.015em;
+        margin-bottom: 14px;
+        line-height: 1.2;
+      }
+      [dir='rtl'] .step h3 {
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+      .step p {
+        font-size: 14px;
+        color: var(--ink-2);
+        line-height: 1.7;
+      }
+      [dir='rtl'] .step p {
+        font-size: 15px;
+        line-height: 1.8;
+      }
+      .step-icon {
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--line-2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 24px;
+        color: var(--accent);
+      }
+
+      /* ---------- TRUST ---------- */
+      .trust {
+        padding: 90px 0;
+        border-top: 1px solid var(--line);
+        text-align: center;
+      }
+      .trust-eyebrow {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        color: var(--ink-3);
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+      [dir='rtl'] .trust-eyebrow {
+        font-size: 13px;
+        text-transform: none;
+        letter-spacing: 0;
+      }
+      .trust h2 {
+        font-family: var(--display);
+        font-size: clamp(36px, 4.5vw, 56px);
+        font-weight: 300;
+        letter-spacing: -0.025em;
+        line-height: 1.1;
+        max-width: 780px;
+        margin: 0 auto 60px;
+      }
+      [dir='rtl'] .trust h2 {
+        font-weight: 500;
+        letter-spacing: 0;
+        line-height: 1.3;
+      }
+      .trust h2 em {
+        font-style: italic;
+        color: var(--accent);
+        font-weight: 400;
+      }
+      [dir='rtl'] .trust h2 em {
+        font-style: normal;
+        font-weight: 600;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: var(--line);
+      }
+      .stat {
+        background: var(--bg);
+        padding: 40px 24px;
+      }
+      .stat-num {
+        font-family: var(--display);
+        font-size: 48px;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        margin-bottom: 8px;
+      }
+      .stat-num span {
+        color: var(--accent);
+      }
+      .stat-label {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        color: var(--ink-3);
+        text-transform: uppercase;
+      }
+      [dir='rtl'] .stat-label {
+        font-size: 13px;
+        text-transform: none;
+        letter-spacing: 0;
+      }
+
+      /* ---------- FOOTER ---------- */
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 60px 0 40px;
+        background: var(--bg-2);
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 60px;
+        margin-bottom: 60px;
+      }
+      .footer-tag {
+        font-size: 14px;
+        color: var(--ink-2);
+        margin-top: 18px;
+        max-width: 340px;
+        line-height: 1.7;
+      }
+      [dir='rtl'] .footer-tag {
+        font-size: 15px;
+        line-height: 1.8;
+      }
+      .footer-col h4 {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        color: var(--ink-3);
+        text-transform: uppercase;
+        margin-bottom: 18px;
+        font-weight: 400;
+      }
+      [dir='rtl'] .footer-col h4 {
+        font-size: 13px;
+        text-transform: none;
+        letter-spacing: 0;
+        font-weight: 500;
+      }
+      .footer-col a {
+        display: block;
+        color: var(--ink-2);
+        text-decoration: none;
+        font-size: 14px;
+        margin-bottom: 10px;
+        transition: color 0.2s;
+      }
+      [dir='rtl'] .footer-col a {
+        font-size: 15px;
+      }
+      .footer-col a:hover {
+        color: var(--accent);
+      }
+      .footer-bottom {
+        border-top: 1px solid var(--line);
+        padding-top: 24px;
+        display: flex;
+        justify-content: space-between;
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        color: var(--ink-3);
+      }
+      [dir='rtl'] .footer-bottom {
+        font-size: 13px;
+        letter-spacing: 0;
+      }
+
+      /* ---------- RESPONSIVE ---------- */
+      @media (max-width: 900px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 48px;
+        }
+        .hero-meta {
+          border-left: none;
+          border-top: 1px solid var(--line-2);
+          padding-left: 0;
+          padding-top: 32px;
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: 32px;
+        }
+        [dir='rtl'] .hero-meta {
+          border-right: none;
+          padding-right: 0;
+        }
+        .car-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .submit-block {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        .cta-btn {
+          justify-content: center;
+        }
+        .fee-explainer {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .how-header {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .steps {
+          grid-template-columns: 1fr;
+        }
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 32px;
+        }
+        .footer-bottom {
+          flex-direction: column;
+          gap: 8px;
+          text-align: center;
+        }
+        .step-header {
+          flex-direction: column;
+          gap: 8px;
+        }
+        .form-section::before {
+          display: none;
+        }
+      }
+      @media (max-width: 540px) {
+        .container {
+          padding: 0 20px;
+        }
+        .car-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .part-types {
+          grid-template-columns: 1fr 1fr;
+        }
+        .nav-links {
+          gap: 16px;
+        }
+        .nav-links a:not(.lang-switch) {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ========= NAV ========= -->
+    <nav>
+      <div class="container nav-inner">
+        <div class="logo">
+          <div class="logo-mark">سامان</div>
+          <span>SAMAN</span>
+        </div>
+        <div class="nav-links">
+          <a href="#how"
+            ><span class="en">How it works</span
+            ><span class="ar">كيف يعمل</span></a
+          >
+          <a href="#trust"
+            ><span class="en">About</span><span class="ar">عن الموقع</span></a
+          >
+          <a href="#contact"
+            ><span class="en">Contact</span
+            ><span class="ar">تواصل معنا</span></a
+          >
+          <button class="lang-switch" id="lang-toggle">
+            <span class="en">عربي</span><span class="ar">EN</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ========= HERO ========= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="en">A car parts concierge · UAE & GCC</span>
+            <span class="ar">خدمة قطع غيار السيارات · الإمارات والخليج</span>
+          </div>
+          <h1>
+            <span class="en">Any part.<br />Any car. <em>Found.</em></span>
+            <span class="ar">أي قطعة.<br />لأي سيارة. <em>موجودة.</em></span>
+          </h1>
+          <p class="hero-sub">
+            <span class="en"
+              >Tell us what you need. Our team sources it from a network of
+              trusted shops across the Gulf, sends you the best price, and
+              delivers it to your door.</span
+            >
+            <span class="ar"
+              >قل لنا ما تحتاج. فريقنا يبحث عن القطعة في شبكة من المحلات
+              الموثوقة عبر الخليج، يرسل لك أفضل سعر، ويوصلها إلى بابك.</span
+            >
+          </p>
+        </div>
+        <div class="hero-meta">
+          <div class="meta-row">
+            <div class="meta-label">
+              <span class="en">Avg. response</span
+              ><span class="ar">متوسط الرد</span>
+            </div>
+            <div class="meta-value">
+              <span class="en"
+                >Under <span style="color: var(--accent)">15 min</span></span
+              >
+              <span class="ar"
+                >أقل من <span style="color: var(--accent)">١٥ دقيقة</span></span
+              >
+            </div>
+          </div>
+          <div class="meta-row">
+            <div class="meta-label">
+              <span class="en">Coverage</span
+              ><span class="ar">الدول المغطاة</span>
+            </div>
+            <div class="meta-value">
+              <span class="en">UAE · KSA · KW · OM · BH · QA</span>
+              <span class="ar"
+                >الإمارات · السعودية · الكويت · عمان · البحرين · قطر</span
+              >
+            </div>
+          </div>
+          <div class="meta-row">
+            <div class="meta-label">
+              <span class="en">Search fee</span
+              ><span class="ar">رسوم البحث</span>
+            </div>
+            <div class="meta-value">
+              <span class="en"
+                ><span style="color: var(--accent)">AED 14.99</span> · refunded
+                if not found</span
+              >
+              <span class="ar"
+                ><span style="color: var(--accent)">١٤.٩٩ درهم</span> · يُرد إن
+                لم نجدها</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========= TICKER ========= -->
+    <div class="ticker">
+      <div class="ticker-track">
+        <div class="ticker-item">
+          <span class="en">Toyota Camry · brake pads · Dubai</span
+          ><span class="ar">تويوتا كامري · فحمات فرامل · دبي</span>
+        </div>
+        <div class="ticker-item">
+          <span class="en">BMW X5 · alternator · Sharjah</span
+          ><span class="ar">بي إم دبليو X5 · داينمو · الشارقة</span>
+        </div>
+        <div class="ticker-item">
+          <span class="en">Nissan Patrol · headlight · Abu Dhabi</span
+          ><span class="ar">نيسان باترول · مصباح أمامي · أبوظبي</span>
+        </div>
+        <div class="ticker-item">
+          <span class="en">Mercedes G63 · suspension · Riyadh</span
+          ><span class="ar">مرسيدس G63 · مساعدات · الرياض</span>
+        </div>
+        <div class="ticker-item">
+          <span class="en">Land Cruiser · turbo · Doha</span
+          ><span class="ar">لاندكروزر · تربو · الدوحة</span>
+        </div>
+        <div class="ticker-item">
+          <span class="en">Range Rover · radiator · Kuwait</span
+          ><span class="ar">رنج روفر · رادياتير · الكويت</span>
+        </div>
+        <div class="ticker-item">
+          <span class="en">Lexus LX · gearbox mount · Manama</span
+          ><span class="ar">لكزس LX · حامل قير · المنامة</span>
+        </div>
+        <div class="ticker-item">
+          <span class="en">Audi Q7 · ECU · Muscat</span
+          ><span class="ar">أودي Q7 · كمبيوتر سيارة · مسقط</span>
+        </div>
+        <div class="ticker-item">
+          <span class="en">Toyota Camry · brake pads · Dubai</span
+          ><span class="ar">تويوتا كامري · فحمات فرامل · دبي</span>
+        </div>
+        <div class="ticker-item">
+          <span class="en">BMW X5 · alternator · Sharjah</span
+          ><span class="ar">بي إم دبليو X5 · داينمو · الشارقة</span>
+        </div>
+        <div class="ticker-item">
+          <span class="en">Nissan Patrol · headlight · Abu Dhabi</span
+          ><span class="ar">نيسان باترول · مصباح أمامي · أبوظبي</span>
+        </div>
+        <div class="ticker-item">
+          <span class="en">Mercedes G63 · suspension · Riyadh</span
+          ><span class="ar">مرسيدس G63 · مساعدات · الرياض</span>
+        </div>
+        <div class="ticker-item">
+          <span class="en">Land Cruiser · turbo · Doha</span
+          ><span class="ar">لاندكروزر · تربو · الدوحة</span>
+        </div>
+        <div class="ticker-item">
+          <span class="en">Range Rover · radiator · Kuwait</span
+          ><span class="ar">رنج روفر · رادياتير · الكويت</span>
+        </div>
+        <div class="ticker-item">
+          <span class="en">Lexus LX · gearbox mount · Manama</span
+          ><span class="ar">لكزس LX · حامل قير · المنامة</span>
+        </div>
+        <div class="ticker-item">
+          <span class="en">Audi Q7 · ECU · Muscat</span
+          ><span class="ar">أودي Q7 · كمبيوتر سيارة · مسقط</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========= FORM ========= -->
+    <section class="form-section" id="request">
+      <div class="container">
+        <!-- Step 1 -->
+        <div class="step-header">
+          <div class="step-num">
+            <span class="en">STEP 01</span><span class="ar">الخطوة ٠١</span>
+          </div>
+          <div>
+            <div class="step-title">
+              <span class="en">Pick your car</span
+              ><span class="ar">اختر سيارتك</span>
+            </div>
+            <div class="step-sub">
+              <span class="en">We support every major make in the GCC.</span>
+              <span class="ar">ندعم كل الماركات الرئيسية في دول الخليج.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="car-grid">
+          <div class="car-card" data-brand="Toyota">
+            <div class="car-logo">
+              <span style="font-family: var(--display); font-size: 22px"
+                >TOYOTA</span
+              >
+            </div>
+            <div class="car-name">
+              <span class="en">Toyota</span><span class="ar">تويوتا</span>
+            </div>
+          </div>
+          <div class="car-card selected" data-brand="Nissan">
+            <div class="car-logo">
+              <span
+                style="
+                  font-family: var(--display);
+                  font-size: 22px;
+                  letter-spacing: 0.1em;
+                "
+                >NISSAN</span
+              >
+            </div>
+            <div class="car-name">
+              <span class="en">Nissan</span><span class="ar">نيسان</span>
+            </div>
+          </div>
+          <div class="car-card" data-brand="Lexus">
+            <div class="car-logo">
+              <span
+                style="
+                  font-family: var(--display);
+                  font-size: 24px;
+                  letter-spacing: 0.05em;
+                "
+                >LEXUS</span
+              >
+            </div>
+            <div class="car-name">
+              <span class="en">Lexus</span><span class="ar">لكزس</span>
+            </div>
+          </div>
+          <div class="car-card" data-brand="BMW">
+            <div class="car-logo">
+              <span
+                style="
+                  font-family: var(--display);
+                  font-size: 24px;
+                  letter-spacing: 0.08em;
+                "
+                >BMW</span
+              >
+            </div>
+            <div class="car-name">
+              <span class="en">BMW</span><span class="ar">بي إم دبليو</span>
+            </div>
+          </div>
+          <div class="car-card" data-brand="Mercedes">
+            <div class="car-logo">
+              <span
+                style="
+                  font-family: var(--display);
+                  font-size: 18px;
+                  letter-spacing: 0.04em;
+                "
+                >MERCEDES</span
+              >
+            </div>
+            <div class="car-name">
+              <span class="en">Mercedes</span><span class="ar">مرسيدس</span>
+            </div>
+          </div>
+          <div class="car-card" data-brand="Audi">
+            <div class="car-logo">
+              <span
+                style="
+                  font-family: var(--display);
+                  font-size: 24px;
+                  letter-spacing: 0.08em;
+                "
+                >AUDI</span
+              >
+            </div>
+            <div class="car-name">
+              <span class="en">Audi</span><span class="ar">أودي</span>
+            </div>
+          </div>
+          <div class="car-card" data-brand="Range Rover">
+            <div class="car-logo" style="line-height: 1.1">
+              <span style="font-family: var(--display); font-size: 14px"
+                >RANGE<br />ROVER</span
+              >
+            </div>
+            <div class="car-name">
+              <span class="en">Range Rover</span
+              ><span class="ar">رنج روفر</span>
+            </div>
+          </div>
+          <div class="car-card" data-brand="Porsche">
+            <div class="car-logo">
+              <span
+                style="
+                  font-family: var(--display);
+                  font-size: 18px;
+                  letter-spacing: 0.04em;
+                "
+                >PORSCHE</span
+              >
+            </div>
+            <div class="car-name">
+              <span class="en">Porsche</span><span class="ar">بورش</span>
+            </div>
+          </div>
+          <div class="car-card" data-brand="Honda">
+            <div class="car-logo">
+              <span
+                style="
+                  font-family: var(--display);
+                  font-size: 22px;
+                  letter-spacing: 0.08em;
+                "
+                >HONDA</span
+              >
+            </div>
+            <div class="car-name">
+              <span class="en">Honda</span><span class="ar">هوندا</span>
+            </div>
+          </div>
+          <div class="car-card" data-brand="Ford">
+            <div class="car-logo">
+              <span
+                style="
+                  font-family: var(--display);
+                  font-size: 26px;
+                  letter-spacing: 0.05em;
+                "
+                >Ford</span
+              >
+            </div>
+            <div class="car-name">
+              <span class="en">Ford</span><span class="ar">فورد</span>
+            </div>
+          </div>
+          <div class="car-card" data-brand="Hyundai">
+            <div class="car-logo">
+              <span
+                style="
+                  font-family: var(--display);
+                  font-size: 18px;
+                  letter-spacing: 0.04em;
+                "
+                >HYUNDAI</span
+              >
+            </div>
+            <div class="car-name">
+              <span class="en">Hyundai</span><span class="ar">هيونداي</span>
+            </div>
+          </div>
+          <div class="car-card" data-brand="Other">
+            <div class="car-logo">
+              <i
+                class="ti ti-plus"
+                style="font-size: 32px; color: var(--ink-2)"
+              ></i>
+            </div>
+            <div class="car-name">
+              <span class="en">Other</span><span class="ar">أخرى</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-header">
+          <div class="step-num">
+            <span class="en">STEP 02</span><span class="ar">الخطوة ٠٢</span>
+          </div>
+          <div>
+            <div class="step-title">
+              <span class="en">Model & year</span
+              ><span class="ar">الموديل والسنة</span>
+            </div>
+            <div class="step-sub">
+              <span class="en"
+                >So we can find the exact part for your specific vehicle.</span
+              >
+              <span class="ar">حتى نجد القطعة المضبوطة لسيارتك بالتحديد.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label class="field-label"
+              ><span class="en">Model</span
+              ><span class="ar">الموديل</span></label
+            >
+            <select class="select">
+              <option>Patrol</option>
+              <option>Sunny</option>
+              <option>Altima</option>
+              <option>X-Trail</option>
+              <option>Pathfinder</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label"
+              ><span class="en">Year</span
+              ><span class="ar">سنة الصنع</span></label
+            >
+            <select class="select">
+              <option>2024</option>
+              <option>2023</option>
+              <option>2022</option>
+              <option>2021</option>
+              <option>2020</option>
+              <option selected>2018</option>
+              <option>2017</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-header">
+          <div class="step-num">
+            <span class="en">STEP 03</span><span class="ar">الخطوة ٠٣</span>
+          </div>
+          <div>
+            <div class="step-title">
+              <span class="en">What part do you need?</span
+              ><span class="ar">أي قطعة تحتاج؟</span>
+            </div>
+            <div class="step-sub">
+              <span class="en"
+                >A photo helps us find the exact match — even if you don't know
+                the technical name.</span
+              >
+              <span class="ar"
+                >إرفاق صورة يساعدنا في إيجاد القطعة المضبوطة — حتى لو لم تعرف
+                اسمها التقني.</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom: 24px">
+          <label class="field-label"
+            ><span class="en">Part name or description</span
+            ><span class="ar">اسم القطعة أو الوصف</span></label
+          >
+          <input class="input" placeholder="" id="part-input" />
+        </div>
+
+        <div class="field" style="margin-bottom: 24px">
+          <label class="field-label"
+            ><span class="en">Condition</span
+            ><span class="ar">الحالة</span></label
+          >
+          <div class="part-types">
+            <div class="chip selected">
+              <span class="en">New / OEM</span
+              ><span class="ar">جديدة / أصلية</span>
+            </div>
+            <div class="chip">
+              <span class="en">Aftermarket</span><span class="ar">تجاري</span>
+            </div>
+            <div class="chip">
+              <span class="en">Used</span><span class="ar">مستعملة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom: 24px">
+          <label class="field-label"
+            ><span class="en">Photo (optional but recommended)</span
+            ><span class="ar">صورة (اختيارية لكن منصوح بها)</span></label
+          >
+          <div class="photo-upload">
+            <i class="ti ti-camera"></i>
+            <span class="en">Drag & drop or click to upload</span>
+            <span class="ar">اسحب الصورة أو اضغط للرفع</span>
+            <div class="photo-upload-hint">
+              <span class="en">JPG / PNG · UP TO 8MB</span
+              ><span class="ar">JPG / PNG · حتى ٨ ميجا</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom: 80px">
+          <label class="field-label"
+            ><span class="en">Notes (optional)</span
+            ><span class="ar">ملاحظات (اختيارية)</span></label
+          >
+          <textarea class="textarea" id="notes-area"></textarea>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-header">
+          <div class="step-num">
+            <span class="en">STEP 04</span><span class="ar">الخطوة ٠٤</span>
+          </div>
+          <div>
+            <div class="step-title">
+              <span class="en">Where should we reach you?</span
+              ><span class="ar">كيف نتواصل معك؟</span>
+            </div>
+            <div class="step-sub">
+              <span class="en"
+                >We'll send the quote via WhatsApp within 15 minutes.</span
+              >
+              <span class="ar"
+                >سنرسل لك عرض السعر عبر واتساب خلال ١٥ دقيقة.</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label class="field-label"
+              ><span class="en">WhatsApp number</span
+              ><span class="ar">رقم الواتساب</span></label
+            >
+            <input class="input" type="tel" placeholder="+971 50 000 0000" />
+          </div>
+          <div class="field">
+            <label class="field-label"
+              ><span class="en">Country / Emirate</span
+              ><span class="ar">الدولة / الإمارة</span></label
+            >
+            <select class="select">
+              <option><span class="en">Dubai, UAE</span></option>
+              <option>Abu Dhabi, UAE</option>
+              <option>Sharjah, UAE</option>
+              <option>Saudi Arabia</option>
+              <option>Kuwait</option>
+              <option>Oman</option>
+              <option>Bahrain</option>
+              <option>Qatar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="submit-block">
+          <div class="submit-summary">
+            <div class="summary-line">
+              <span class="summary-label"
+                ><span class="en">Vehicle</span
+                ><span class="ar">السيارة</span></span
+              >
+              <span class="summary-value"
+                ><span class="en">Nissan Patrol · 2018</span
+                ><span class="ar">نيسان باترول · ٢٠١٨</span></span
+              >
+            </div>
+            <div class="summary-line">
+              <span class="summary-label"
+                ><span class="en">Part</span
+                ><span class="ar">القطعة</span></span
+              >
+              <span class="summary-value"
+                ><span class="en">Front brake pads · OEM</span
+                ><span class="ar">فحمات فرامل أمامية · أصلية</span></span
+              >
+            </div>
+            <div class="summary-line">
+              <span class="summary-label"
+                ><span class="en">Search fee</span
+                ><span class="ar">رسوم البحث</span></span
+              >
+              <span class="summary-value">
+                <span class="en"
+                  ><span style="color: var(--accent)">AED 14.99</span>
+                  &nbsp;·&nbsp;
+                  <span
+                    style="
+                      color: var(--ink-2);
+                      font-size: 13px;
+                      font-family: var(--sans);
+                      font-weight: 400;
+                    "
+                    >credited toward purchase</span
+                  ></span
+                >
+                <span class="ar"
+                  ><span style="color: var(--accent)">١٤.٩٩ درهم</span>
+                  &nbsp;·&nbsp;
+                  <span
+                    style="
+                      color: var(--ink-2);
+                      font-size: 14px;
+                      font-family: var(--sans);
+                      font-weight: 400;
+                    "
+                    >تُخصم من سعر القطعة</span
+                  ></span
+                >
+              </span>
+            </div>
+          </div>
+          <button class="cta-btn">
+            <span class="en">Pay 14.99 & search</span>
+            <span class="ar">ادفع ١٤.٩٩ وابدأ البحث</span>
+            <i class="ti ti-arrow-right"></i>
+          </button>
+        </div>
+
+        <div class="fee-explainer">
+          <div class="fee-row">
+            <div class="fee-icon"><i class="ti ti-search"></i></div>
+            <div class="fee-text">
+              <span class="en"
+                ><strong>We search across the GCC.</strong> Our team contacts
+                trusted shops to find your part at the best price, fast.</span
+              >
+              <span class="ar"
+                ><strong>نبحث في كل أنحاء الخليج.</strong> فريقنا يتواصل مع
+                المحلات الموثوقة ليجد قطعتك بأفضل سعر، بسرعة.</span
+              >
+            </div>
+          </div>
+          <div class="fee-row">
+            <div class="fee-icon"><i class="ti ti-check"></i></div>
+            <div class="fee-text">
+              <span class="en"
+                ><strong>You buy → AED 14.99 deducted.</strong> If you accept
+                the quote, the search fee comes off the part price. You pay
+                nothing extra.</span
+              >
+              <span class="ar"
+                ><strong>تشتري → تُخصم ١٤.٩٩ درهم.</strong> إذا قبلت العرض،
+                تُخصم رسوم البحث من سعر القطعة. لا تدفع شيئاً إضافياً.</span
+              >
+            </div>
+          </div>
+          <div class="fee-row">
+            <div class="fee-icon"><i class="ti ti-refresh"></i></div>
+            <div class="fee-text">
+              <span class="en"
+                ><strong>Not found in 24 hours → full refund.</strong> If we
+                can't find your part within a day, we return your AED 14.99. No
+                questions.</span
+              >
+              <span class="ar"
+                ><strong>لم نجدها خلال ٢٤ ساعة → استرداد كامل.</strong> إذا لم
+                نجد قطعتك خلال يوم، نعيد لك ١٤.٩٩ درهم. بدون أسئلة.</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========= HOW ========= -->
+    <section class="how" id="how">
+      <div class="container">
+        <div class="how-header">
+          <h2>
+            <span class="en"
+              >The slow way is dead.<br />This is the <em>new way.</em></span
+            >
+            <span class="ar"
+              >الطريقة البطيئة انتهت.<br />هذه هي
+              <em>الطريقة الجديدة.</em></span
+            >
+          </h2>
+          <p class="how-intro">
+            <span class="en"
+              >Buying car parts in the Gulf used to mean driving to Sharjah
+              Industrial Area, calling five shops, and hoping one of them had
+              what you needed. Saman replaces all of that with a 30-second form
+              and a WhatsApp message.</span
+            >
+            <span class="ar"
+              >شراء قطع غيار السيارات في الخليج كان يعني السفر إلى المنطقة
+              الصناعية، الاتصال بخمسة محلات، والأمل بأن أحدها يملك ما تحتاج.
+              سَمَن يستبدل كل هذا بنموذج تعبئة من ٣٠ ثانية ورسالة واتساب.</span
+            >
+          </p>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-marker">— 01</div>
+            <h3>
+              <span class="en">Submit your request</span
+              ><span class="ar">أرسل طلبك</span>
+            </h3>
+            <p>
+              <span class="en"
+                >Pick your car, describe the part, snap a photo. Takes less than
+                a minute. AED 14.99 search fee — credited toward your part if
+                you buy.</span
+              >
+              <span class="ar"
+                >اختر سيارتك، اوصف القطعة، أرفق صورة. أقل من دقيقة. رسوم البحث
+                ١٤.٩٩ درهم — تُخصم من سعر القطعة إذا اشتريت.</span
+              >
+            </p>
+            <div class="step-icon"><i class="ti ti-edit"></i></div>
+          </div>
+          <div class="step">
+            <div class="step-marker">— 02</div>
+            <h3>
+              <span class="en">We do the hunting</span
+              ><span class="ar">نحن نبحث عنها</span>
+            </h3>
+            <p>
+              <span class="en"
+                >Our team contacts trusted shops across the GCC and gets you the
+                best price within 24 hours — or you get your AED 14.99
+                back.</span
+              >
+              <span class="ar"
+                >فريقنا يتواصل مع المحلات الموثوقة في الخليج ويجلب لك أفضل سعر
+                خلال ٢٤ ساعة — أو نعيد لك ١٤.٩٩ درهم.</span
+              >
+            </p>
+            <div class="step-icon"><i class="ti ti-search"></i></div>
+          </div>
+          <div class="step">
+            <div class="step-marker">— 03</div>
+            <h3>
+              <span class="en">Buy & receive</span
+              ><span class="ar">اشترِ واستلم</span>
+            </h3>
+            <p>
+              <span class="en"
+                >Accept the quote you like — your search fee is deducted, and we
+                deliver the part to your door. Returns if it's the wrong
+                part.</span
+              >
+              <span class="ar"
+                >اقبل العرض الذي يناسبك — تُخصم رسوم البحث، ونوصل القطعة إلى
+                بابك. إرجاع إذا كانت القطعة خاطئة.</span
+              >
+            </p>
+            <div class="step-icon"><i class="ti ti-truck-delivery"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========= TRUST ========= -->
+    <section class="trust" id="trust">
+      <div class="container">
+        <div class="trust-eyebrow">
+          <span class="en">— Trusted across the Gulf —</span>
+          <span class="ar">— موثوق في كل أنحاء الخليج —</span>
+        </div>
+        <h2>
+          <span class="en"
+            >Powered by the largest car parts<br />community in the
+            <em>UAE.</em></span
+          >
+          <span class="ar"
+            >مدعوم من أكبر مجتمع لقطع غيار<br />السيارات في
+            <em>الإمارات.</em></span
+          >
+        </h2>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-num"><span>120</span>K+</div>
+            <div class="stat-label">
+              <span class="en">Followers</span><span class="ar">متابع</span>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">40<span>+</span></div>
+            <div class="stat-label">
+              <span class="en">Trusted shops</span
+              ><span class="ar">محل موثوق</span>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="stat-num"><span>15</span>m</div>
+            <div class="stat-label">
+              <span class="en">Avg. response</span
+              ><span class="ar">متوسط الرد</span>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">6</div>
+            <div class="stat-label">
+              <span class="en">GCC countries</span
+              ><span class="ar">دول الخليج</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========= FOOTER ========= -->
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="logo">
+              <div class="logo-mark">سامان</div>
+              <span>SAMAN</span>
+            </div>
+            <p class="footer-tag">
+              <span class="en"
+                >A concierge for car parts across the UAE & GCC. Built by
+                enthusiasts, for everyone who's ever needed a part in a
+                hurry.</span
+              >
+              <span class="ar"
+                >خدمة قطع غيار السيارات في الإمارات ودول الخليج. بُنيت بشغف، لكل
+                من احتاج قطعة بسرعة.</span
+              >
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>
+              <span class="en">Service</span><span class="ar">الخدمة</span>
+            </h4>
+            <a href="#request"
+              ><span class="en">Request a part</span
+              ><span class="ar">اطلب قطعة</span></a
+            >
+            <a href="#how"
+              ><span class="en">How it works</span
+              ><span class="ar">كيف يعمل</span></a
+            >
+            <a href="#"
+              ><span class="en">Delivery</span
+              ><span class="ar">التوصيل</span></a
+            >
+            <a href="#"
+              ><span class="en">Returns</span><span class="ar">الإرجاع</span></a
+            >
+          </div>
+          <div class="footer-col">
+            <h4>
+              <span class="en">Company</span><span class="ar">الشركة</span>
+            </h4>
+            <a href="#trust"
+              ><span class="en">About</span><span class="ar">من نحن</span></a
+            >
+            <a href="#"
+              ><span class="en">Partner shops</span
+              ><span class="ar">المحلات الشريكة</span></a
+            >
+            <a href="#"
+              ><span class="en">Careers</span><span class="ar">وظائف</span></a
+            >
+          </div>
+          <div class="footer-col">
+            <h4>
+              <span class="en">Reach us</span><span class="ar">تواصل معنا</span>
+            </h4>
+            <a href="#">WhatsApp</a>
+            <a href="#">Instagram</a>
+            <a href="#"
+              ><span class="en">Email</span><span class="ar">إيميل</span></a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span
+            ><span class="en">© 2026 SAMAN · UAE & GCC</span
+            ><span class="ar">© ٢٠٢٦ سَمَن · الإمارات والخليج</span></span
+          >
+          <span
+            ><span class="en">FAST · TRUSTED · DELIVERED</span
+            ><span class="ar">سريع · موثوق · يُسلَّم</span></span
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // ----- Language toggle -----
+      const html = document.getElementById('html-root');
+      const toggle = document.getElementById('lang-toggle');
+      const partInput = document.getElementById('part-input');
+      const notesArea = document.getElementById('notes-area');
+
+      function setLang(lang) {
+        if (lang === 'ar') {
+          html.setAttribute('lang', 'ar');
+          html.setAttribute('dir', 'rtl');
+          partInput.placeholder = 'مثال: فحمات فرامل أمامية، مصباح، تربو...';
+          notesArea.placeholder =
+            'هل هناك شيء يجب أن نعرفه؟ السرعة، الماركة المفضلة، اللون...';
+        } else {
+          html.setAttribute('lang', 'en');
+          html.setAttribute('dir', 'ltr');
+          partInput.placeholder =
+            'e.g. Front brake pads, headlight assembly, turbo...';
+          notesArea.placeholder =
+            'Anything we should know? Urgency, preferred brand, color...';
+        }
+        localStorage.setItem('saman-lang', lang);
+      }
+
+      toggle.addEventListener('click', () => {
+        const current = html.getAttribute('dir') === 'rtl' ? 'ar' : 'en';
+        setLang(current === 'ar' ? 'en' : 'ar');
+      });
+
+      // Initial setup
+      const saved = localStorage.getItem('saman-lang');
+      if (saved) setLang(saved);
+      else setLang('en');
+
+      // Car selection
+      document.querySelectorAll('.car-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          document
+            .querySelectorAll('.car-card')
+            .forEach((c) => c.classList.remove('selected'));
+          card.classList.add('selected');
+        });
+      });
+
+      // Chips
+      document.querySelectorAll('.part-types').forEach((group) => {
+        group.querySelectorAll('.chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            group
+              .querySelectorAll('.chip')
+              .forEach((c) => c.classList.remove('selected'));
+            chip.classList.add('selected');
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

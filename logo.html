@@ -1,0 +1,1231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SAMAN — Logo concepts (سامان)</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Reem+Kufi:wght@400;500;600;700&family=Tajawal:wght@400;500;700&family=Amiri:wght@400;700&family=Cairo:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #0c0d0e;
+        --bg-2: #131416;
+        --bg-3: #1a1c1f;
+        --line: #26282c;
+        --line-2: #34373c;
+        --ink: #f4f1ea;
+        --ink-2: #a8a59c;
+        --ink-3: #6b6963;
+        --accent: #e8c662;
+        --accent-2: #c89a3a;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Inter Tight', sans-serif;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        padding: 60px 28px 100px;
+      }
+      .container {
+        max-width: 1240px;
+        margin: 0 auto;
+      }
+
+      header {
+        margin-bottom: 80px;
+        padding-bottom: 40px;
+        border-bottom: 1px solid var(--line);
+      }
+      .eyebrow {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        color: var(--accent);
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+      h1 {
+        font-family: 'Fraunces', serif;
+        font-size: 64px;
+        font-weight: 300;
+        letter-spacing: -0.03em;
+        line-height: 1;
+        margin-bottom: 18px;
+      }
+      h1 em {
+        font-style: italic;
+        color: var(--accent);
+        font-weight: 400;
+      }
+      .lead {
+        font-size: 17px;
+        color: var(--ink-2);
+        max-width: 680px;
+        line-height: 1.7;
+      }
+      .lead-ar {
+        font-family: 'Tajawal', sans-serif;
+        font-size: 18px;
+        color: var(--ink-2);
+        max-width: 680px;
+        line-height: 1.8;
+        margin-top: 14px;
+        direction: rtl;
+        text-align: right;
+      }
+
+      .section-label {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        color: var(--ink-3);
+        text-transform: uppercase;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .section-label::before {
+        content: '';
+        display: block;
+        width: 24px;
+        height: 1px;
+        background: var(--ink-3);
+      }
+      .section-title {
+        font-family: 'Fraunces', serif;
+        font-size: 32px;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        margin-bottom: 8px;
+      }
+      .section-desc {
+        font-size: 14px;
+        color: var(--ink-2);
+        max-width: 680px;
+        margin-bottom: 32px;
+        line-height: 1.7;
+      }
+
+      .logo-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        background: var(--line);
+        margin-bottom: 60px;
+        border: 1px solid var(--line);
+      }
+      .logo-card {
+        background: var(--bg);
+        padding: 64px 32px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 280px;
+        position: relative;
+        overflow: hidden;
+      }
+      .logo-card.light {
+        background: var(--ink);
+      }
+      .logo-card.brass {
+        background: var(--accent);
+      }
+      .logo-meta {
+        position: absolute;
+        top: 14px;
+        left: 16px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 9px;
+        letter-spacing: 0.18em;
+        color: var(--ink-3);
+        text-transform: uppercase;
+      }
+      .logo-card.light .logo-meta {
+        color: var(--bg);
+        opacity: 0.5;
+      }
+      .logo-card.brass .logo-meta {
+        color: var(--bg);
+        opacity: 0.6;
+      }
+
+      .concept-block {
+        margin-bottom: 96px;
+      }
+
+      /* ========= LOGO 01 — Pure Arabic wordmark (the one you liked, redone) ========= */
+      /* سامان — 4 letters: س + ا + م + ا + ن with tatweel handling */
+      .logo-01 {
+        font-family: 'Reem Kufi', serif;
+        font-size: 88px;
+        font-weight: 600;
+        color: var(--ink);
+        letter-spacing: 0;
+        line-height: 1;
+        direction: rtl;
+      }
+      .logo-01 .accent {
+        color: var(--accent);
+      }
+      .light .logo-01 {
+        color: var(--bg);
+      }
+      .brass .logo-01 {
+        color: var(--bg);
+      }
+      .brass .logo-01 .accent {
+        color: var(--ink);
+      }
+
+      /* ========= LOGO 02 — Cairo Black, modern Arabic ========= */
+      .logo-02 {
+        font-family: 'Cairo', sans-serif;
+        font-size: 80px;
+        font-weight: 900;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+        line-height: 1;
+        direction: rtl;
+      }
+      .logo-02 .accent {
+        color: var(--accent);
+      }
+      .light .logo-02 {
+        color: var(--bg);
+      }
+      .brass .logo-02 {
+        color: var(--bg);
+      }
+
+      /* ========= LOGO 03 — With dot accent above ========= */
+      .logo-03 {
+        font-family: 'Reem Kufi', serif;
+        font-size: 84px;
+        font-weight: 600;
+        color: var(--ink);
+        line-height: 1;
+        direction: rtl;
+        position: relative;
+        padding-top: 18px;
+      }
+      .logo-03::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 50%;
+        transform: translateX(50%);
+        width: 10px;
+        height: 10px;
+        background: var(--accent);
+        border-radius: 50%;
+      }
+      .light .logo-03 {
+        color: var(--bg);
+      }
+      .light .logo-03::before {
+        background: var(--bg);
+      }
+      .brass .logo-03 {
+        color: var(--bg);
+      }
+      .brass .logo-03::before {
+        background: var(--bg);
+      }
+
+      /* ========= LOGO 04 — Bilingual horizontal lockup (recommended primary) ========= */
+      .logo-04 {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      .logo-04 .ar-mark {
+        font-family: 'Reem Kufi', serif;
+        font-size: 54px;
+        font-weight: 600;
+        color: var(--accent);
+        line-height: 1;
+        direction: rtl;
+      }
+      .logo-04 .divider {
+        width: 1px;
+        height: 48px;
+        background: var(--line-2);
+      }
+      .logo-04 .en-mark {
+        font-family: 'Fraunces', serif;
+        font-size: 42px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        line-height: 1;
+      }
+      .light .logo-04 .ar-mark {
+        color: var(--bg);
+      }
+      .light .logo-04 .divider {
+        background: var(--bg);
+        opacity: 0.2;
+      }
+      .light .logo-04 .en-mark {
+        color: var(--bg);
+      }
+      .brass .logo-04 .ar-mark {
+        color: var(--bg);
+      }
+      .brass .logo-04 .divider {
+        background: var(--bg);
+        opacity: 0.4;
+      }
+      .brass .logo-04 .en-mark {
+        color: var(--bg);
+      }
+
+      /* ========= LOGO 05 — Vertical stacked bilingual ========= */
+      .logo-05 {
+        text-align: center;
+        line-height: 1;
+      }
+      .logo-05 .ar {
+        font-family: 'Reem Kufi', serif;
+        font-size: 64px;
+        font-weight: 600;
+        color: var(--accent);
+        margin-bottom: 6px;
+        direction: rtl;
+      }
+      .logo-05 .divider {
+        width: 42px;
+        height: 1px;
+        background: var(--ink-3);
+        margin: 14px auto;
+      }
+      .logo-05 .en {
+        font-family: 'Fraunces', serif;
+        font-size: 22px;
+        font-weight: 500;
+        letter-spacing: 0.36em;
+        color: var(--ink);
+        padding-left: 0.36em;
+      }
+      .light .logo-05 .ar {
+        color: var(--bg);
+      }
+      .light .logo-05 .divider {
+        background: var(--bg);
+        opacity: 0.3;
+      }
+      .light .logo-05 .en {
+        color: var(--bg);
+      }
+      .brass .logo-05 .ar {
+        color: var(--bg);
+      }
+      .brass .logo-05 .divider {
+        background: var(--bg);
+        opacity: 0.5;
+      }
+      .brass .logo-05 .en {
+        color: var(--bg);
+      }
+
+      /* ========= LOGO 06 — Wordmark in pill (badge style) ========= */
+      .logo-06 {
+        background: var(--accent);
+        padding: 14px 32px;
+        border-radius: 99px;
+        font-family: 'Reem Kufi', serif;
+        font-size: 48px;
+        font-weight: 600;
+        color: var(--bg);
+        line-height: 1;
+        direction: rtl;
+      }
+      .light .logo-06 {
+        background: var(--bg);
+        color: var(--ink);
+      }
+      .brass .logo-06 {
+        background: var(--bg);
+        color: var(--accent);
+      }
+
+      /* ========= LOGO 07 — With underline accent ========= */
+      .logo-07 {
+        font-family: 'Reem Kufi', serif;
+        font-size: 88px;
+        font-weight: 600;
+        color: var(--ink);
+        line-height: 1;
+        direction: rtl;
+        position: relative;
+        padding-bottom: 14px;
+      }
+      .logo-07::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 60%;
+        height: 3px;
+        background: var(--accent);
+      }
+      .light .logo-07 {
+        color: var(--bg);
+      }
+      .light .logo-07::after {
+        background: var(--bg);
+      }
+      .brass .logo-07 {
+        color: var(--bg);
+      }
+      .brass .logo-07::after {
+        background: var(--bg);
+      }
+
+      /* ========= LOGO 08 — Outlined wordmark ========= */
+      .logo-08 {
+        font-family: 'Reem Kufi', serif;
+        font-size: 88px;
+        font-weight: 600;
+        color: transparent;
+        -webkit-text-stroke: 2px var(--accent);
+        line-height: 1;
+        direction: rtl;
+      }
+      .light .logo-08 {
+        -webkit-text-stroke-color: var(--bg);
+      }
+      .brass .logo-08 {
+        -webkit-text-stroke-color: var(--bg);
+        color: var(--bg);
+      }
+
+      /* ========= LOGO 09 — Amiri serif (traditional/elegant) ========= */
+      .logo-09 {
+        font-family: 'Amiri', serif;
+        font-size: 96px;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1;
+        direction: rtl;
+      }
+      .logo-09 .accent {
+        color: var(--accent);
+      }
+      .light .logo-09 {
+        color: var(--bg);
+      }
+      .brass .logo-09 {
+        color: var(--bg);
+      }
+
+      /* ========= APP ICONS ========= */
+      .icon-row {
+        display: flex;
+        gap: 24px;
+        justify-content: center;
+        align-items: center;
+        padding: 48px 0;
+        background: var(--bg-2);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        margin-bottom: 60px;
+        flex-wrap: wrap;
+      }
+      .app-icon {
+        width: 96px;
+        height: 96px;
+        border-radius: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .app-icon-label {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        color: var(--ink-3);
+        text-transform: uppercase;
+        text-align: center;
+        margin-top: 12px;
+      }
+      .app-icon-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .icon-1 {
+        background: var(--accent);
+      }
+      .icon-1::before {
+        content: 'سامان';
+        font-family: 'Reem Kufi', serif;
+        font-weight: 700;
+        font-size: 24px;
+        color: var(--bg);
+        direction: rtl;
+      }
+
+      .icon-2 {
+        background: var(--bg);
+        border: 1px solid var(--accent);
+      }
+      .icon-2::before {
+        content: 'سامان';
+        font-family: 'Reem Kufi', serif;
+        font-weight: 600;
+        font-size: 24px;
+        color: var(--accent);
+        direction: rtl;
+      }
+
+      .icon-3 {
+        background: var(--bg-3);
+      }
+      .icon-3 .stack {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        line-height: 1;
+      }
+      .icon-3 .stack .a {
+        font-family: 'Reem Kufi', serif;
+        font-weight: 700;
+        font-size: 30px;
+        color: var(--accent);
+        direction: rtl;
+      }
+      .icon-3 .stack .e {
+        font-family: 'Fraunces', serif;
+        font-weight: 500;
+        font-size: 11px;
+        letter-spacing: 0.25em;
+        color: var(--ink);
+        padding-left: 0.25em;
+        margin-top: 3px;
+      }
+
+      .icon-4 {
+        background: linear-gradient(
+          135deg,
+          var(--accent) 0%,
+          var(--accent-2) 100%
+        );
+      }
+      .icon-4::before {
+        content: 'س';
+        font-family: 'Reem Kufi', serif;
+        font-weight: 700;
+        font-size: 62px;
+        color: var(--bg);
+      }
+
+      .icon-5 {
+        background: var(--bg);
+        border: 1px solid var(--line-2);
+      }
+      .icon-5::before {
+        content: 'س';
+        font-family: 'Reem Kufi', serif;
+        font-weight: 600;
+        font-size: 62px;
+        color: var(--accent);
+      }
+
+      /* ========= REAL-WORLD MOCKUPS ========= */
+      .mockup-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin-bottom: 60px;
+      }
+      .mockup {
+        background: var(--bg-2);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 40px;
+        min-height: 240px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .mockup-label {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        letter-spacing: 0.15em;
+        color: var(--ink-3);
+        text-transform: uppercase;
+      }
+
+      /* Business card mockup */
+      .biz-card {
+        background: var(--bg);
+        border: 1px solid var(--line-2);
+        border-radius: 8px;
+        padding: 24px 28px;
+        aspect-ratio: 1.7;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .biz-card .top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .biz-card .ar-mark {
+        font-family: 'Reem Kufi', serif;
+        font-size: 28px;
+        font-weight: 600;
+        color: var(--accent);
+        direction: rtl;
+        line-height: 1;
+      }
+      .biz-card .divider {
+        width: 1px;
+        height: 24px;
+        background: var(--line-2);
+      }
+      .biz-card .en-mark {
+        font-family: 'Fraunces', serif;
+        font-size: 22px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+      .biz-card .bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        color: var(--ink-2);
+        letter-spacing: 0.05em;
+      }
+      .biz-card .name {
+        font-family: 'Fraunces', serif;
+        font-size: 14px;
+        color: var(--ink);
+        letter-spacing: 0;
+        text-transform: none;
+        margin-bottom: 2px;
+      }
+
+      /* Storefront sign mockup */
+      .storefront {
+        background: #000;
+        border-radius: 8px;
+        aspect-ratio: 2.4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .storefront::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at 30% 50%,
+          rgba(232, 198, 98, 0.15),
+          transparent 50%
+        );
+      }
+      .storefront-content {
+        position: relative;
+        text-align: center;
+      }
+      .storefront-content .ar {
+        font-family: 'Reem Kufi', serif;
+        font-size: 48px;
+        font-weight: 600;
+        color: var(--accent);
+        direction: rtl;
+        line-height: 1;
+        margin-bottom: 8px;
+      }
+      .storefront-content .en {
+        font-family: 'Fraunces', serif;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.4em;
+        color: var(--ink);
+        padding-left: 0.4em;
+      }
+
+      /* ========= NOTES ========= */
+      .notes {
+        background: var(--bg-2);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 32px 36px;
+        margin-bottom: 32px;
+      }
+      .notes h3 {
+        font-family: 'Fraunces', serif;
+        font-size: 22px;
+        font-weight: 400;
+        margin-bottom: 16px;
+      }
+      .notes ul {
+        padding-left: 18px;
+        color: var(--ink-2);
+        font-size: 14px;
+        line-height: 1.9;
+      }
+      .notes ul li {
+        margin-bottom: 8px;
+      }
+      .notes ul li strong {
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      /* Color swatches */
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 50px;
+      }
+      .swatch {
+        aspect-ratio: 1.4;
+        border-radius: 10px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        border: 1px solid var(--line);
+      }
+      .swatch .name {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+      .swatch .hex {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      @media (max-width: 720px) {
+        h1 {
+          font-size: 42px;
+        }
+        .logo-grid {
+          grid-template-columns: 1fr;
+        }
+        .swatches {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .icon-row {
+          padding: 32px 16px;
+        }
+        .logo-01,
+        .logo-02,
+        .logo-03,
+        .logo-07,
+        .logo-08 {
+          font-size: 64px;
+        }
+        .logo-09 {
+          font-size: 72px;
+        }
+        .logo-04 {
+          flex-direction: column;
+          gap: 14px;
+        }
+        .logo-04 .divider {
+          width: 48px;
+          height: 1px;
+        }
+        .mockup-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="eyebrow">SAMAN · سامان · Logo concepts v2</div>
+        <h1>The right spelling.<br />Six new <em>directions.</em></h1>
+        <p class="lead">
+          سامان (Saamaan) — meaning supplies, equipment, goods. Five letters
+          with a different visual rhythm than the previous version. Concept 01
+          below is the redo of the Arabic-first wordmark you picked, with
+          several variations on how that core idea can be styled. Plus three
+          bilingual lockups, app icons, and real-world mockups.
+        </p>
+      </header>
+
+      <!-- ========== COLOR SWATCHES ========== -->
+      <div class="section-label">Brand colors · unchanged</div>
+      <div class="section-title">Same palette, locked in</div>
+      <p class="section-desc">
+        These are your final colors. Save the hex codes — every logo and surface
+        uses them.
+      </p>
+
+      <div class="swatches">
+        <div class="swatch" style="background: #0c0d0e">
+          <div class="name" style="color: #a8a59c">BG / Charcoal</div>
+          <div class="hex" style="color: #f4f1ea">#0c0d0e</div>
+        </div>
+        <div class="swatch" style="background: #e8c662">
+          <div class="name" style="color: #0c0d0e">Brass / Accent</div>
+          <div class="hex" style="color: #0c0d0e">#e8c662</div>
+        </div>
+        <div class="swatch" style="background: #f4f1ea">
+          <div class="name" style="color: #6b6963">Ink / Off-white</div>
+          <div class="hex" style="color: #0c0d0e">#f4f1ea</div>
+        </div>
+        <div class="swatch" style="background: #c89a3a">
+          <div class="name" style="color: #0c0d0e">Brass deep</div>
+          <div class="hex" style="color: #0c0d0e">#c89a3a</div>
+        </div>
+      </div>
+
+      <!-- ========== CONCEPT 01 — The redo ========== -->
+      <div class="concept-block">
+        <div class="section-label">
+          Concept 01 — The redo of the one you liked
+        </div>
+        <div class="section-title">Reem Kufi wordmark · سامان</div>
+        <p class="section-desc">
+          The clean version. Reem Kufi at full weight, with the middle م
+          highlighted in brass — anchors the visual center and gives the eye a
+          place to rest. Reads beautifully at any size.
+          <strong style="color: var(--ink)"
+            >My recommendation as your primary mark.</strong
+          >
+        </p>
+
+        <div class="logo-grid">
+          <div class="logo-card">
+            <div class="logo-meta">DARK</div>
+            <div class="logo-01">سا<span class="accent">م</span>ان</div>
+          </div>
+          <div class="logo-card light">
+            <div class="logo-meta">LIGHT</div>
+            <div class="logo-01">سا<span class="accent">م</span>ان</div>
+          </div>
+          <div class="logo-card brass">
+            <div class="logo-meta">BRASS</div>
+            <div class="logo-01">سا<span class="accent">م</span>ان</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== CONCEPT 02 — Cairo Black ========== -->
+      <div class="concept-block">
+        <div class="section-label">Concept 02</div>
+        <div class="section-title">Cairo Black · modern + bold</div>
+        <p class="section-desc">
+          Same word, completely different feeling. Cairo Black is the modern
+          Arabic equivalent of a heavy geometric sans (think Helvetica Black).
+          Reads as more contemporary and tech-forward than Reem Kufi. Better for
+          app interfaces; slightly less editorial.
+        </p>
+
+        <div class="logo-grid">
+          <div class="logo-card">
+            <div class="logo-meta">DARK</div>
+            <div class="logo-02">سا<span class="accent">م</span>ان</div>
+          </div>
+          <div class="logo-card light">
+            <div class="logo-meta">LIGHT</div>
+            <div class="logo-02">سا<span class="accent">م</span>ان</div>
+          </div>
+          <div class="logo-card brass">
+            <div class="logo-meta">BRASS</div>
+            <div class="logo-02">سامان</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== CONCEPT 03 — With dot ========== -->
+      <div class="concept-block">
+        <div class="section-label">Concept 03</div>
+        <div class="section-title">With brass dot accent</div>
+        <p class="section-desc">
+          Same Reem Kufi wordmark, but a single brass dot floats above the
+          center — references the diacritic (شدّة / fatha) that Arabic readers
+          see as a sign of correct pronunciation. Subtle nod to formality and
+          care. Works particularly well in print.
+        </p>
+
+        <div class="logo-grid">
+          <div class="logo-card">
+            <div class="logo-meta">DARK</div>
+            <div class="logo-03">سامان</div>
+          </div>
+          <div class="logo-card light">
+            <div class="logo-meta">LIGHT</div>
+            <div class="logo-03">سامان</div>
+          </div>
+          <div class="logo-card brass">
+            <div class="logo-meta">BRASS</div>
+            <div class="logo-03">سامان</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== CONCEPT 04 — Bilingual horizontal ========== -->
+      <div class="concept-block">
+        <div class="section-label">Concept 04</div>
+        <div class="section-title">Bilingual horizontal lockup</div>
+        <p class="section-desc">
+          Arabic and Latin side by side, separated by a thin line. Best for the
+          website header, footer, and any wide horizontal surface (vehicle door,
+          banner, business card top edge). Equal weight to both scripts — a
+          strong statement of bilingual brand identity.
+        </p>
+
+        <div class="logo-grid">
+          <div class="logo-card">
+            <div class="logo-meta">DARK</div>
+            <div class="logo-04">
+              <div class="ar-mark">سامان</div>
+              <div class="divider"></div>
+              <div class="en-mark">SAMAN</div>
+            </div>
+          </div>
+          <div class="logo-card light">
+            <div class="logo-meta">LIGHT</div>
+            <div class="logo-04">
+              <div class="ar-mark">سامان</div>
+              <div class="divider"></div>
+              <div class="en-mark">SAMAN</div>
+            </div>
+          </div>
+          <div class="logo-card brass">
+            <div class="logo-meta">BRASS</div>
+            <div class="logo-04">
+              <div class="ar-mark">سامان</div>
+              <div class="divider"></div>
+              <div class="en-mark">SAMAN</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== CONCEPT 05 — Stacked bilingual ========== -->
+      <div class="concept-block">
+        <div class="section-label">Concept 05</div>
+        <div class="section-title">Vertical stacked bilingual</div>
+        <p class="section-desc">
+          Arabic on top in brass, Latin underneath in spaced caps. Ideal when
+          you have vertical real estate — app splash screens, hero sections,
+          product packaging seals. The wide letter-spacing on SAMAN makes it
+          feel architectural.
+        </p>
+
+        <div class="logo-grid">
+          <div class="logo-card">
+            <div class="logo-meta">DARK</div>
+            <div class="logo-05">
+              <div class="ar">سامان</div>
+              <div class="divider"></div>
+              <div class="en">SAMAN</div>
+            </div>
+          </div>
+          <div class="logo-card light">
+            <div class="logo-meta">LIGHT</div>
+            <div class="logo-05">
+              <div class="ar">سامان</div>
+              <div class="divider"></div>
+              <div class="en">SAMAN</div>
+            </div>
+          </div>
+          <div class="logo-card brass">
+            <div class="logo-meta">BRASS</div>
+            <div class="logo-05">
+              <div class="ar">سامان</div>
+              <div class="divider"></div>
+              <div class="en">SAMAN</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== CONCEPT 06 — Pill badge ========== -->
+      <div class="concept-block">
+        <div class="section-label">Concept 06</div>
+        <div class="section-title">Pill badge · sticker-ready</div>
+        <p class="section-desc">
+          The wordmark inside a brass pill. This is the version you'd put on
+          packaging stickers, vehicle decals, embroidered patches on jackets.
+          High-recognition, high-contrast. Doubles as a button shape on the
+          website CTA.
+        </p>
+
+        <div class="logo-grid">
+          <div class="logo-card">
+            <div class="logo-meta">DARK</div>
+            <div class="logo-06">سامان</div>
+          </div>
+          <div class="logo-card light">
+            <div class="logo-meta">LIGHT</div>
+            <div class="logo-06">سامان</div>
+          </div>
+          <div class="logo-card brass">
+            <div class="logo-meta">BRASS</div>
+            <div class="logo-06">سامان</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== CONCEPT 07 — Underline ========== -->
+      <div class="concept-block">
+        <div class="section-label">Concept 07</div>
+        <div class="section-title">Underline accent</div>
+        <p class="section-desc">
+          Wordmark with a brass underline that doesn't fully extend across —
+          visual tension. Editorial feel, like a magazine masthead. Great for
+          content marketing, blog posts, the WhatsApp message header you'll send
+          customers.
+        </p>
+
+        <div class="logo-grid">
+          <div class="logo-card">
+            <div class="logo-meta">DARK</div>
+            <div class="logo-07">سامان</div>
+          </div>
+          <div class="logo-card light">
+            <div class="logo-meta">LIGHT</div>
+            <div class="logo-07">سامان</div>
+          </div>
+          <div class="logo-card brass">
+            <div class="logo-meta">BRASS</div>
+            <div class="logo-07">سامان</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== CONCEPT 08 — Outlined ========== -->
+      <div class="concept-block">
+        <div class="section-label">Concept 08</div>
+        <div class="section-title">Outlined · for overlays</div>
+        <p class="section-desc">
+          Hollow stroke version. You'd use this when the logo sits over a photo
+          background (Instagram cover image, vehicle photo overlay, hero video).
+          Doesn't compete with the imagery underneath. Pair with the solid
+          version for system flexibility.
+        </p>
+
+        <div class="logo-grid">
+          <div class="logo-card">
+            <div class="logo-meta">DARK</div>
+            <div class="logo-08">سامان</div>
+          </div>
+          <div class="logo-card light">
+            <div class="logo-meta">LIGHT</div>
+            <div class="logo-08">سامان</div>
+          </div>
+          <div class="logo-card brass">
+            <div class="logo-meta">BRASS</div>
+            <div class="logo-08">سامان</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== CONCEPT 09 — Amiri (traditional) ========== -->
+      <div class="concept-block">
+        <div class="section-label">Concept 09</div>
+        <div class="section-title">Amiri serif · classical</div>
+        <p class="section-desc">
+          Amiri is the most respected traditional Arabic serif — descended from
+          Naskh manuscripts. Use this if you want SAMAN to feel rooted,
+          heritage, established (think a 50-year-old Saudi parts dealer). More
+          serious, less startup. Beautiful but commits you to a specific tone.
+        </p>
+
+        <div class="logo-grid">
+          <div class="logo-card">
+            <div class="logo-meta">DARK</div>
+            <div class="logo-09">سا<span class="accent">م</span>ان</div>
+          </div>
+          <div class="logo-card light">
+            <div class="logo-meta">LIGHT</div>
+            <div class="logo-09">سا<span class="accent">م</span>ان</div>
+          </div>
+          <div class="logo-card brass">
+            <div class="logo-meta">BRASS</div>
+            <div class="logo-09">سامان</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== APP ICONS ========== -->
+      <div class="concept-block">
+        <div class="section-label">App icons</div>
+        <div class="section-title">96px square · iOS / Android / favicon</div>
+        <p class="section-desc">
+          At small sizes, you have to decide: full word or single letter? Both
+          work — full word gives more brand recognition; single letter is more
+          legible at 32px and below. Pick one for app icon, the other for
+          favicon.
+        </p>
+
+        <div class="icon-row">
+          <div class="app-icon-wrap">
+            <div class="app-icon icon-1"></div>
+            <div class="app-icon-label">01 — Brass + word</div>
+          </div>
+          <div class="app-icon-wrap">
+            <div class="app-icon icon-2"></div>
+            <div class="app-icon-label">02 — Outline + word</div>
+          </div>
+          <div class="app-icon-wrap">
+            <div class="app-icon icon-3">
+              <div class="stack">
+                <div class="a">سامان</div>
+                <div class="e">SAMAN</div>
+              </div>
+            </div>
+            <div class="app-icon-label">03 — Bilingual</div>
+          </div>
+          <div class="app-icon-wrap">
+            <div class="app-icon icon-4"></div>
+            <div class="app-icon-label">04 — Single س</div>
+          </div>
+          <div class="app-icon-wrap">
+            <div class="app-icon icon-5"></div>
+            <div class="app-icon-label">05 — Outline س</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== REAL WORLD MOCKUPS ========== -->
+      <div class="concept-block">
+        <div class="section-label">Real-world surfaces</div>
+        <div class="section-title">How it lives outside the website</div>
+        <p class="section-desc">
+          A logo only matters once it's on something. Here's the bilingual
+          lockup (Concept 04) on a business card and storefront sign. This is
+          the version most likely to be reproduced by sign-makers and printers
+          in the GCC.
+        </p>
+
+        <div class="mockup-grid">
+          <div class="mockup">
+            <div class="mockup-label">Business card · 86 × 54mm</div>
+            <div class="biz-card">
+              <div class="top">
+                <div class="ar-mark">سامان</div>
+                <div class="divider"></div>
+                <div class="en-mark">SAMAN</div>
+              </div>
+              <div class="bottom">
+                <div>
+                  <div class="name">Malek Khoury</div>
+                  <div>FOUNDER · مؤسس</div>
+                </div>
+                <div style="text-align: right">
+                  <div>+971 50 000 0000</div>
+                  <div>SAMAN.AE</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mockup">
+            <div class="mockup-label">Storefront sign / vehicle wrap</div>
+            <div class="storefront">
+              <div class="storefront-content">
+                <div class="ar">سامان</div>
+                <div class="en">SAMAN</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== NOTES ========== -->
+      <div class="notes">
+        <h3>What I'd lock in</h3>
+        <ul>
+          <li>
+            <strong>Primary mark:</strong> Concept 01 (Reem Kufi with brass م).
+            The cleanest version of the wordmark you liked. Use this 80% of the
+            time.
+          </li>
+          <li>
+            <strong>For the website header & footer:</strong> Concept 04
+            (bilingual horizontal lockup). This is what was already in the
+            bilingual page.
+          </li>
+          <li>
+            <strong>For Instagram, social, packaging:</strong> Concept 06 (pill
+            badge). High recognition, sticker-ready, photographs well.
+          </li>
+          <li>
+            <strong>For app icon:</strong> Variant 01 (brass background + سامان
+            wordmark). Brass on dark loses contrast at small sizes; brass
+            background with dark glyph reads at any size.
+          </li>
+          <li>
+            <strong>For favicon:</strong> Variant 04 (single س on brass). Below
+            24px the full word becomes illegible — switch to the letter mark.
+          </li>
+          <li>
+            <strong>Don't use:</strong> Concept 09 (Amiri) unless you commit to
+            a heritage positioning. It's beautiful but signals "established 1985
+            Saudi parts dealer," not "fast-moving startup."
+          </li>
+        </ul>
+      </div>
+
+      <div class="notes">
+        <h3>For your designer · brief</h3>
+        <ul>
+          <li>
+            <strong>Wordmark:</strong> سامان in
+            <strong>Reem Kufi 600</strong> (the highlight version uses 700
+            weight on the م for emphasis). Free on Google Fonts.
+          </li>
+          <li>
+            <strong>Latin:</strong> SAMAN in <strong>Fraunces 500</strong>,
+            letter-spacing -0.02em. Variable font, free on Google Fonts.
+          </li>
+          <li>
+            <strong>Final brass color:</strong> #e8c662 — Pantone 7563 C. Don't
+            let anyone "warm it up" or "brighten it"; it's tuned.
+          </li>
+          <li>
+            <strong>Required assets:</strong> SVG (web), PNG @1x/2x/3x at 96px /
+            192px / 512px (app stores), 32px/16px favicon, 1200×628px social
+            card, 1080×1080 Instagram avatar.
+          </li>
+          <li>
+            <strong>Always pair Arabic + Latin</strong> in any context where
+            space allows. The bilingual identity is the brand statement.
+          </li>
+          <li>
+            <strong>Minimum sizes:</strong> Wordmark = 14px height. Below that,
+            switch to single-letter mark (Variant 04 or 05).
+          </li>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>
